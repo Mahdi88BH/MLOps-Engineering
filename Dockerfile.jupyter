@@ -1,0 +1,25 @@
+FROM jupyter/datascience-notebook:latest
+
+USER root
+
+# Install system utilities
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    wget \
+    git \
+    vim \
+    htop \
+    tree \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages for ML/MLOps
+RUN pip install --no-cache-dir \
+    mlflow==3.18.0 \
+    scikit-learn \
+    pandas \
+    numpy \
+    matplotlib \
+    seaborn \
+    boto3
+
+USER ${NB_UID}
