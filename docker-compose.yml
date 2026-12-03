@@ -110,6 +110,32 @@ services:
       --NotebookApp.token=''
       --NotebookApp.password=''
       --NotebookApp.allow_origin='*'
+  
+  agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: agent-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      # Reuse your existing PostgreSQL for LangGraph checkpoints
+      POSTGRES_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Point MLflow tracing to your existing MLflow server
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_EXPERIMENT_NAME: agentic-ai-traces
+      # SeaweedFS credentials for any artifact logging from the agent
+      AWS_ACCESS_KEY_ID: ${SEAWEEDFS_S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${SEAWEEDFS_S3_SECRET_KEY}
+      MLFLOW_S3_ENDPOINT_URL: ${MLFLOW_S3_ENDPOINT_URL}
+    networks:
+      - mlops-net
 
 volumes:
   postgres_data:

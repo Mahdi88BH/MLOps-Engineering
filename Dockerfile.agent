@@ -1,0 +1,24 @@
+FROM python:3.12-slim
+
+# Harden pip against network instability (same fix as before)
+ENV PIP_TIMEOUT=120
+ENV PIP_RETRIES=10
+ENV PIP_RESUME_RETRIES=5
+
+RUN pip install --no-cache-dir \
+    fastapi \
+    "uvicorn[standard]" \
+    langchain \
+    langgraph \
+    langgraph-checkpoint-postgres \
+    psycopg2-binary \
+    mlflow \
+    boto3
+
+WORKDIR /app
+
+COPY ./agent /app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

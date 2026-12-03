@@ -20,6 +20,12 @@ RUN pip install --no-cache-dir \
     numpy \
     matplotlib \
     seaborn \
-    boto3
+    boto3 \
+    fastapi \
+    optuna \
+    catboost==1.2.10 \
+    lightgbm==4.7.0 \
+    shap \
+    && chown -R ${NB_UID}:${NB_GID} /opt/conda
 
 USER ${NB_UID}
