@@ -81,11 +81,12 @@ services:
       MLFLOW_BACKEND_STORE_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       MLFLOW_DEFAULT_ARTIFACT_ROOT: ${MLFLOW_ARTIFACT_ROOT}
       MLFLOW_S3_ENDPOINT_URL: ${MLFLOW_S3_ENDPOINT_URL}
+      MLFLOW_SERVER_ALLOWED_HOSTS: "mlflow:*,mlflow-server:*,localhost:*,127.0.0.1:*"
       AWS_ACCESS_KEY_ID: ${SEAWEEDFS_S3_ACCESS_KEY}
       AWS_SECRET_ACCESS_KEY: ${SEAWEEDFS_S3_SECRET_KEY}
     networks:
       - mlops-net
-
+      
   jupyter:
     build:
       context: .
@@ -99,6 +100,10 @@ services:
     environment:
       JUPYTER_ENABLE_LAB: "yes"
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: ${MLFLOW_S3_ENDPOINT_URL}
+      AWS_ACCESS_KEY_ID: ${SEAWEEDFS_S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${SEAWEEDFS_S3_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
     volumes:
       - ./notebooks:/home/jovyan/notebooks
       - ./scripts:/home/jovyan/scripts
