@@ -1,18 +1,6 @@
 # Import the MLflow client/API library (used here for GenAI prompt registry operations)
 import mlflow
 
-# Local MLflow tracking server (HTTP)
-mlflow.set_tracking_uri("http://127.0.0.1:5000")
-
-# Or a local SQLite database file
-# mlflow.set_tracking_uri("sqlite:///mlflow.db")
-
-# Or a PostgreSQL database (DSN)
-# mlflow.set_tracking_uri("postgresql://user:password@localhost:5432/mlflow")
-
-# Or a local directory path
-# mlflow.set_tracking_uri("./mlruns")
-
 # Define a multi-line prompt template string.
 # `{{ question }}` is a template variable (placeholder) that can be populated dynamically at runtime.
 prompt_v1 = """

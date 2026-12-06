@@ -25,6 +25,12 @@ RUN pip install --no-cache-dir \
     optuna \
     catboost==1.2.10 \
     lightgbm==4.7.0 \
+    langchain \
+    langgraph \
+    langchain_groq \
+    langchain_core \
+    langchain_classic \
+    langchain_community \
     shap \
     && chown -R ${NB_UID}:${NB_GID} /opt/conda
 

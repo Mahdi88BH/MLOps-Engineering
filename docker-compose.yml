@@ -95,6 +95,8 @@ services:
     restart: unless-stopped
     depends_on:
       - mlflow
+    env_file:
+      - .env
     ports:
       - "8888:8888"
     environment:
@@ -108,6 +110,7 @@ services:
       - ./notebooks:/home/jovyan/notebooks
       - ./scripts:/home/jovyan/scripts
       - ./data:/home/jovyan/data
+      - ./.env:/home/jovyan/.env:ro
     networks:
       - mlops-net
     command: >
