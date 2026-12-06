@@ -80,6 +80,12 @@ def run_experiment(
   # All subsequent runs in this function will be grouped under this experiment.
   mlflow.set_experiment(experiment_name)
 
+  # Enable MLflow autologging before training so supported libraries (such as scikit-learn)
+  # automatically capture estimator parameters, training metrics, model signatures, and the
+  # fitted model artifact without requiring manual log_param / log_model calls for those items.
+  # You can pass options such as log_input_examples=True or exclusive=False to tune behavior.
+  # mlflow.sklearn.autolog(log_input_examples=True)
+
   # Prepare train/test splits once before starting the MLflow run
   x_train, x_test, y_train, y_test, feature_names = load_and_split_data(
       test_size=test_size, random_state=split_seed
