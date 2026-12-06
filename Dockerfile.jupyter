@@ -32,6 +32,7 @@ RUN pip install --no-cache-dir \
     langchain_classic \
     langchain_community \
     shap \
+    pypdf \
     && chown -R ${NB_UID}:${NB_GID} /opt/conda
 
 USER ${NB_UID}
