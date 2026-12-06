@@ -1,4 +1,4 @@
-mlflow models serve -m "models:/name_regestry_model" -p 4050 --no--conda
+mlflow models serve -m "models:/name_regestry_model" -p 4050 --no-conda
 
 curl http://127.0.0.1:4050/health
 curl http://127.0.0.1:4050/invocations -H "Content-Type:application:json" --data "{'inputs': [{data}]}"
