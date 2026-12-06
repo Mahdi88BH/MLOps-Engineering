@@ -29,18 +29,20 @@ print(f"Groq API key loaded: {'Yes' if groq_api_key else 'No'}")
 #print(response.content)
 
 # Set or create the MLflow experiment where evaluation runs, traces, and scores are stored.
-mlflow.set_experiment("Prompt Evaluation")
+mlflow.set_experiment("Prompt Evaluation Framwork")
 
 
 def predict_fn(question):
   # Load version 1 of the prompt from MLflow's Prompt Registry.
   # Verify that "FAQ-BOT" exists (earlier you registered "FAQ-BOT1") and that
   # your tracking URI points to the store holding that prompt.
-  prompt = mlflow.genai.load_prompt("prompts:/FAQ-BOT/1")
+  prompt = mlflow.genai.load_prompt("prompts:/FAQ-BOT/2")
 
   # Instantiate the Groq chat client with the target model identifier.
   # Initializing `model` outside `predict_fn` is usually cleaner when running many rows.
-  model = ChatGroq(model="openai/gpt-oss-120b")
+  model = ChatGroq(
+      model="openai/gpt-oss-120b"
+  )
 
   # Fill in `{{ question }}` inside the prompt template and invoke the chat model.
   output = model.invoke(prompt.format(question=question))
@@ -57,8 +59,14 @@ data = [{
 }]
 
 # Define one or more GenAI scorers to grade `predict_fn`'s output against `expectations`.
-scorers = [mlflow.genai.scorers.Correctness()]
+scorers = [
+    mlflow.genai.scorers.Correctness(model="groq:/openai/gpt-oss-20b")
+]
 
 # Run the evaluation: MLflow calls `predict_fn` on each example in `data`,
 # applies `scorers`, and logs metrics, outputs, and traces to the active experiment.
-mlflow.genai.evaluate(data=data, scorers=scorers, predict_fn=predict_fn)
+mlflow.genai.evaluate(
+    data=data, 
+    scorers=scorers, 
+    predict_fn=predict_fn
+)
